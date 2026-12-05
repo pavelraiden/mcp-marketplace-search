@@ -4,8 +4,8 @@ Two deployments existed. Both were read from the live servers on 2026-12-05.
 
 | | A. MCP service (live) | B. HTTP API in Docker (retired) |
 |---|---|---|
-| Where | AI Core server `mcp-servers` (159.223.19.172), behind `https://claude-devcore.com/marketplace-search/` | own droplet `marketplace-search-eu` (157.230.115.65, fra1, s-2vcpu-4gb) |
-| State on 2026-12-05 | running (systemd `mcp-marketplace-search`) | droplet powered off since 2026-05-16, then deleted in the 2026-12 cost cleanup if the owner agreed |
+| Where | the AI Core project's MCP server, behind its HTTPS site | its own small droplet (fra1, s-2vcpu-4gb), shared with the owner's `vinted-flip-bot` |
+| State on 2026-12-05 | running (systemd `mcp-marketplace-search`) | droplet powered off since 2026-05-16; deleted on 2026-12-05 after a final snapshot (`marketplace-search-eu-final-2026-12-05`) |
 | Entry point | `server/http_main.py` — streamable-HTTP MCP on 127.0.0.1:8003 | `api.py` — FastAPI on :8000 |
 | Config | `FASTMCP_HOST FASTMCP_PORT APIFY_API_TOKEN` | `APIFY_API_TOKEN MARKETPLACE_API_KEY` (+ optional cookies, see `.env.example`) |
 | State | SQLite search history, `data/` was empty | Docker volume `marketplace-data` (SQLite search history, a cache) |
